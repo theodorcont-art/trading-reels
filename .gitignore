@@ -1,0 +1,51 @@
+# dependencies, caches, downloaded models
+node_modules/
+.models/
+__pycache__/
+*.pyc
+
+# secrets: keys live in OS environment variables, never in a file here
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.pypirc
+credentials*.json
+secrets*
+
+# your own brand file (handle, colours); only the example is shared
+**/brand/brand.json
+**/reels/*/brand.json
+!brand/brand.example.json
+
+# reference material: someone else's videos, audio and transcripts. Never publish.
+research/
+tests/rebuild-*/
+tests/out/
+
+# your own projects and local test history
+studio/
+tests/cold-project/
+
+# downloaded price data: fetch it yourself with engine/data.py (see README, "Chart data")
+reels/example-quarterly-shift/nq-daily.json
+tests/kit-check/nq-daily.json
+
+# per-reel build output, anywhere
+tests/*/out/
+**/reels/*/out/
+**/reels/*/frames/
+**/reels/*/audio/
+**/reels/*/check/
+
+# editor and OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+tests/*/audio/

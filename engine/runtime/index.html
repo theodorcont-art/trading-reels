@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>reel</title>
+<style>
+  @font-face { font-family: "Inter"; src: url("/_p/fonts/Inter-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: normal; }
+  @font-face { font-family: "Inter"; src: url("/_p/fonts/Inter-Italic-Variable.ttf") format("truetype"); font-weight: 100 900; font-style: italic; }
+  @font-face { font-family: "Source Serif 4"; src: url("/_p/fonts/SourceSerif4-Variable.ttf") format("truetype"); font-weight: 200 900; font-style: normal; }
+  @font-face { font-family: "Source Serif 4"; src: url("/_p/fonts/SourceSerif4-Italic-Variable.ttf") format("truetype"); font-weight: 200 900; font-style: italic; }
+  @font-face { font-family: "Newsreader"; src: url("/_p/fonts/Newsreader-Italic-Variable.ttf") format("truetype"); font-weight: 200 800; font-style: italic; }
+  @font-face { font-family: "JetBrains Mono"; src: url("/_p/fonts/JetBrainsMono-Variable.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+  :root { --sans: "Inter", system-ui, sans-serif; --serif: "Source Serif 4", Georgia, serif; --mono: "JetBrains Mono", ui-monospace, monospace; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-optical-sizing: auto; font-feature-settings: "tnum" 1, "cv11" 1; }
+  #stage svg text { font-family: var(--sans); }
+  * { box-sizing: content-box; }
+</style>
+</head>
+<body>
+<script type="module">
+  // Loads fonts, the brand, the word timings and the reel file, then exposes window.renderAt(frame).
+  const q = new URLSearchParams(location.search);
+  const j = async (u, fallback) => { if (!u) return fallback; const r = await fetch(u); if (!r.ok) throw new Error('cannot load ' + u); return r.json(); };
+  try {
+    const brand = await j(q.get('brand'), {});
+    if (brand.fonts) for (const [k, v] of Object.entries(brand.fonts)) document.documentElement.style.setProperty('--' + k, v);
+    await Promise.all([
+      '400 20px Inter', '500 20px Inter', '600 20px Inter', '700 20px Inter', '800 20px Inter',
+      'italic 700 20px "Source Serif 4"', 'italic 600 20px "Source Serif 4"', 'italic 700 20px Newsreader',
+      '400 20px "JetBrains Mono"', '700 20px "JetBrains Mono"',
+    ].map((f) => document.fonts.load(f)));
+    await document.fonts.ready;
+    const words = await j(q.get('words'), []);
+    const kit = await import('/_p/engine/runtime/kit.js');
+    const mod = await import(q.get('reel'));
+    const data = {};
+    for (const [k, u] of Object.entries(mod.data || {})) data[k] = await j(new URL(u, new URL(q.get('reel'), location.href)).pathname, null);
+    const reel = kit.createReel({ format: q.get('format') || brand.format || '1:1', words, brand, data });
+    document.body.append(reel.root);
+    await mod.default(reel, kit);
+    reel.finalize(mod.frames ? { frames: mod.frames } : {});
+    let last = null;
+    // returns true when the picture changed since the previous call (the renderer reuses the last image otherwise)
+    window.renderAt = (f) => { reel.renderAt(f); const now = reel.root.innerHTML; const changed = now !== last; last = now; return changed; };
+    // what a viewer has to read at frame f: every visible piece of text with its size, and every visible chart
+    window.auditAt = (f) => {
+      reel.renderAt(f); last = null;
+      const vis = (el) => { let o = 1; for (let e = el; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.display === 'none' || cs.visibility === 'hidden') return 0; o *= parseFloat(cs.opacity); } return o; };
+      const units = new Map();
+      for (const el of reel.root.querySelectorAll('*')) {
+        if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const o = vis(el); if (o < 0.5) continue;
+        const unit = el.closest('[data-unit]') || el;
+        const d = el.closest('[data-decor]');
+        const u = units.get(unit) || { text: '', size: 1e9, decor: d ? d.getAttribute('data-decor') : null };
+        u.text = (unit === el ? el.textContent : u.text + ' ' + el.textContent).replace(/\s+/g, ' ').trim();
+        u.size = Math.min(u.size, parseFloat(getComputedStyle(el).fontSize));
+        units.set(unit, u);
+      }
+      const charts = [...reel.root.querySelectorAll('[data-chart]')].filter((c) => vis(c) >= 0.5).map((c) => Number(c.dataset.chart));
+      return { texts: [...units.values()], charts };
+    };
+    window.READY = { frames: reel.frames, fps: 60, width: reel.L.W, height: reel.L.H, scenes: reel.sceneList, voiceEnd: reel.W.end };
+  } catch (e) {
+    window.READY = { error: String(e && e.stack || e) };
+  }
+</script>
+</body>
+</html>

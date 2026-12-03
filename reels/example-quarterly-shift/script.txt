@@ -1,0 +1,12 @@
+# One sentence per line. "| 0.4" at the end of a line sets the pause after it, in seconds.
+# takeaway: When price confuses you, open the daily chart and split the year in four.
+Most traders zoom in when price confuses them.
+Try the opposite. | 0.4
+Open the daily chart, and split the year in four.
+Each quarter, the market starts over. | 0.4
+From January to March, Nasdaq futures slid lower.
+In the next quarter, they did the opposite. | 0.35
+That flip has a name.
+A quarterly shift. | 0.4
+It will not call every turn.
+But it tells you which way to lean.

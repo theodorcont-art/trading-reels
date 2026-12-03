@@ -1,0 +1,15 @@
+{
+  "name": "Your Name",
+  "handle": "@yourhandle",
+  "niche": "NQ/ES futures, ICT concepts",
+  "format": "1:1",
+  "theme": "light",
+  "colors": {},
+  "fonts": {},
+  "endBefore": "Follow",
+  "endAfter": "for more",
+  "voice": { "provider": "kokoro", "voice": "am_michael", "speed": 1.2 },
+  "music": { "mode": "pad", "level_db_under_voice": 27, "file": null },
+  "script": { "person": "reporter", "words_min": 270, "words_max": 330, "disclaimer": null },
+  "captionMaxChars": 31
+}

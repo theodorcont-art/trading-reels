@@ -1,0 +1,10 @@
+# Python packages the engine uses. Versions are the ones the engine was tested with.
+# engine/setup.mjs --install installs from this file.
+numpy==2.5.3
+opencv-python==5.0.0.93
+faster-whisper==1.2.1
+yfinance==1.8.0
+pandas==3.1.2
+# local voice (skipped by --no-voice)
+kokoro-onnx==0.6.1
+soundfile==0.14.0
