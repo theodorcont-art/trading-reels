@@ -9,7 +9,7 @@ The style was measured frame by frame (60 fps) from six reference reels. The mea
 | Part | Path | Does |
 |---|---|---|
 | Director agent | [agents/reel-director.md](agents/reel-director.md) | Runs the whole pipeline, stops for approval at script, stills and paid calls |
-| Skills | [skills/](skills/) | `reel-setup`, `reel-script`, `reel-voice`, `reel-storyboard`, `reel-scenes`, `reel-render`, `reel-qa` |
+| Skills | [skills/](skills/) | `reel` (the `/reel` entry point), `reel-setup`, `reel-script`, `reel-voice`, `reel-storyboard`, `reel-scenes`, `reel-render`, `reel-qa` |
 | Render engine | [engine/render.mjs](engine/render.mjs) | HTML/SVG scenes → headless Chromium → 60 fps mp4 via ffmpeg. Stills and contact sheets too |
 | Component kit | [engine/runtime/kit.js](engine/runtime/kit.js) | type blocks, charts, bands, arrows, levels, labels, pills, cards, counter, captions, title bar, end card |
 | Voice | [engine/voice.py](engine/voice.py) | local AI voice (Kokoro), ElevenLabs, or your recording → word timings |

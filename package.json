@@ -1,6 +1,6 @@
 {
   "name": "trading-reels",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Claude Code plugin: code-rendered trading explainer reels (kinetic type + animated charts), rendered with Playwright + ffmpeg.",
