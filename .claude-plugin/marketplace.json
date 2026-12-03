@@ -3,7 +3,7 @@
   "owner": { "name": "theodorcont-art" },
   "plugins": [
     {
-      "name": "ict-reels",
+      "name": "trading-reels",
       "source": "./",
       "description": "Make code-rendered trading explainer reels: kinetic type, real animated charts, voice-synced overlays."
     }

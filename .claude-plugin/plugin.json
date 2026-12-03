@@ -1,5 +1,5 @@
 {
-  "name": "ict-reels",
+  "name": "trading-reels",
   "version": "0.1.0",
   "description": "Make code-rendered trading explainer reels: kinetic type, real animated charts, voice-synced overlays. One director agent, seven skills and a Playwright + ffmpeg render engine. Brand-configurable, 1:1 and 9:16.",
   "keywords": [

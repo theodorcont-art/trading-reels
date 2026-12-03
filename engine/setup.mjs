@@ -48,7 +48,7 @@ const fetchModel = (dir, name) => {
   console.error(`${name}: the downloaded file does not match the expected SHA-256. It was deleted. Do not use a copy from another source.`);
   return false;
 };
-const models = [process.env.REELS_MODELS, path.join(ROOT, '.models'), path.join(os.homedir(), '.ict-reels', 'models')].filter(Boolean);
+const models = [process.env.REELS_MODELS, path.join(ROOT, '.models'), path.join(os.homedir(), '.trading-reels', 'models')].filter(Boolean);
 const findModels = () => models.find((d) => Object.keys(MODEL_SHA256).every((n) => fs.existsSync(path.join(d, n))));
 
 const checks = [
@@ -62,7 +62,7 @@ const checks = [
   ...(noVoice ? [] : [
     ['python: kokoro-onnx soundfile (local voice)', () => pyOk('import kokoro_onnx, soundfile'), () => pip(voicePins), null],
     ['local voice model (~350 MB)', () => !!findModels(), () => {
-      const d = path.join(os.homedir(), '.ict-reels', 'models'); fs.mkdirSync(d, { recursive: true });
+      const d = path.join(os.homedir(), '.trading-reels', 'models'); fs.mkdirSync(d, { recursive: true });
       return Object.keys(MODEL_SHA256).every((n) => fetchModel(d, n));
     }, null],
   ]),

@@ -97,7 +97,7 @@ def synth_kokoro(text, voice, speed):
     from kokoro_onnx import Kokoro
     global _k
     if "_k" not in globals():
-        dirs = [os.environ.get("REELS_MODELS"), os.path.join(os.getcwd(), ".models"), os.path.join(ROOT, ".models"), os.path.join(os.path.expanduser("~"), ".ict-reels", "models")]
+        dirs = [os.environ.get("REELS_MODELS"), os.path.join(os.getcwd(), ".models"), os.path.join(ROOT, ".models"), os.path.join(os.path.expanduser("~"), ".trading-reels", "models")]
         d = next((x for x in dirs if x and os.path.exists(os.path.join(x, "kokoro-v1.0.onnx"))), None)
         m = os.path.join(d or "", "kokoro-v1.0.onnx"); v = os.path.join(d or "", "voices-v1.0.bin")
         if not (d and os.path.exists(v)):

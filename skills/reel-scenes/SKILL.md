@@ -1,6 +1,6 @@
 ---
 name: reel-scenes
-description: Write or edit a reel's scene file (reel.js) with the ict-reels kit - kinetic type, charts, bands, arrows, pills, cards, counters - and build new one-off visuals under the style rules. Use when coding scenes, adding a component, fixing sync or layout in a reel, or when another reel skill says "build the scenes".
+description: Write or edit a reel's scene file (reel.js) with the trading-reels kit - kinetic type, charts, bands, arrows, pills, cards, counters - and build new one-off visuals under the style rules. Use when coding scenes, adding a component, fixing sync or layout in a reel, or when another reel skill says "build the scenes".
 ---
 
 # Reel scenes

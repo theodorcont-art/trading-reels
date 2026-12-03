@@ -1,4 +1,4 @@
-# ict-reels
+# trading-reels
 
 A Claude Code plugin that makes trading explainer reels entirely from code: kinetic type, real animated charts and overlays that land on the spoken word. White canvas, one calm voice, nothing flashy.
 
@@ -34,7 +34,7 @@ node engine/setup.mjs --install  # Chromium ~180 MB, Python packages ~60 MB, loc
 Install it inside Claude Code (2.1.275 or later):
 
 ```
-/plugin install ict-reels --marketplace theodorcont-art/trading-reels
+/plugin install trading-reels --marketplace theodorcont-art/trading-reels
 ```
 
 Or clone it and start Claude Code with the folder, from your own project folder:
@@ -44,7 +44,7 @@ git clone https://github.com/theodorcont-art/trading-reels
 claude --plugin-dir trading-reels
 ```
 
-The plugin is called `ict-reels` inside Claude Code. Then ask:
+Then ask:
 
 > Set up reels for my page.
 
@@ -97,7 +97,7 @@ Scenes never contain timestamps. `s.say('Try the opposite.')` and `W.peek('quart
 | What | When | Cost |
 |---|---|---|
 | npm and pip packages, headless Chromium | `setup.mjs --install` only. Versions are pinned in `package-lock.json` and `requirements.txt` | free |
-| Local voice model, ~350 MB | same command (skip with `--no-voice`). One fixed GitHub release, checked against a SHA-256. Saved to `.ict-reels/models` in your home folder | free |
+| Local voice model, ~350 MB | same command (skip with `--no-voice`). One fixed GitHub release, checked against a SHA-256. Saved to `.trading-reels/models` in your home folder | free |
 | Price candles from Yahoo Finance | each `engine/data.py <ticker> …` call. Sends the ticker and dates only | free, no key |
 | Your script text to ElevenLabs | only if you pick that voice and set `ELEVENLABS_API_KEY` | **paid** |
 
@@ -123,7 +123,7 @@ Issues and pull requests are welcome. Before a pull request: `node engine/render
 
 ## Licence
 
-Code: GNU General Public License v3.0 (GPL-3.0-only), see [LICENSE](LICENSE). You may use, change and share it. If you share a changed version, you must share its source under the same licence. Copyright (C) 2026 ict-reels contributors. The reels you make with it are yours: the licence covers the tool, not your videos. Fonts in `fonts/` (Inter, Source Serif 4, JetBrains Mono, Newsreader): SIL Open Font License, texts included. The local voice model (Kokoro, Apache-2.0) is downloaded at setup, not bundled.
+Code: GNU General Public License v3.0 (GPL-3.0-only), see [LICENSE](LICENSE). You may use, change and share it. If you share a changed version, you must share its source under the same licence. Copyright (C) 2026 trading-reels contributors. The reels you make with it are yours: the licence covers the tool, not your videos. Fonts in `fonts/` (Inter, Source Serif 4, JetBrains Mono, Newsreader): SIL Open Font License, texts included. The local voice model (Kokoro, Apache-2.0) is downloaded at setup, not bundled.
 
 Nothing here is financial advice, and the plugin is not affiliated with any trader or educator whose concepts a reel may explain.
 

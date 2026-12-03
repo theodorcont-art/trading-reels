@@ -1,6 +1,6 @@
 ---
 name: reel-setup
-description: First-time setup for ict-reels - check and install the render engine's requirements and create the user's brand file (handle, format, colours, voice, music). Use when the user says "set up reels", "configure my brand", "change my handle/voice/colours", or when any reel skill finds no brand/brand.json or a failed engine check.
+description: First-time setup for trading-reels - check and install the render engine's requirements and create the user's brand file (handle, format, colours, voice, music). Use when the user says "set up reels", "configure my brand", "change my handle/voice/colours", or when any reel skill finds no brand/brand.json or a failed engine check.
 ---
 
 # Reel setup
