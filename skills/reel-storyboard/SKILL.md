@@ -88,4 +88,4 @@ node "PLUGIN/engine/render.mjs" reels/<slug> --scenes
 
 ## Checkpoint (always)
 
-Show the user 3-4 of the full-size stills and the sheet pages. Ask with a question card: approve, or name the scene to change. Do not run the full render until they approve. Stills take seconds; a full render takes about a minute per 40 s of video.
+Open the review page: `python "PLUGIN/engine/review.py" stills reels/<slug>` (it shows the stills and sheet pages, and waits). Exit 0 is approval; exit 2 prints their notes. `render.mjs` refuses to make a video without this approval, and again after any change to `script.txt` or `reel.js`. Stills take seconds; a full render takes about a minute per 40 s of video.

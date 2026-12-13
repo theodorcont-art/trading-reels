@@ -66,6 +66,24 @@ They cannot rewind, and they know the vocabulary but not your point. A reel that
 
 A 90 s reel may add, between 3 and 4, a narrowing ("it is not X, it is Y") and, between 6 and 7, a second short example or a bridge to something the viewer knows. Each addition is its own scene with its own claim. Never add a second example to a short reel.
 
+## The hook
+
+The first two or three sentences decide whether the viewer stays. A hook has two jobs: say what this is about, and leave a question open.
+
+| Line | Job | Rule |
+|---|---|---|
+| 1 (0-3 s) | Topic | Names the thing in plain words. At most 12 words. Active voice. No build-up before it |
+| 2-3 | Open question | Contrast: what the viewer does or believes now, against what to do instead. Say both sides, or only the second one when everyone knows the first |
+
+- **Stakes** are the cost of the mistake or the decision at hand. Never a speed, accuracy or profit claim.
+- **Point it at the viewer** ("you", their chart) when `brand.script.person` allows it. A story about "me" makes them ask whether it applies to them.
+- **Make it a problem they have now**, not an interesting fact.
+- **Misread test.** Read lines 1-2 alone, with no chart. If they can be understood two ways, rewrite until only one reading is left.
+- **Simple** means sentence shape: one clause, one reading. Keep the audience's own terms.
+- **No vague openers**: "this is…", "you won't believe…", or a sentence that starts with it / this / that.
+
+Give the user 3 hooks that differ in kind: a contradicted belief, an A-against-B, a plain fact with its cost. `clarity.py` checks the measurable parts (lines starting `hook:`); it cannot tell whether a hook is interesting.
+
 ## Write for the screen
 
 Each sentence must be showable. Before keeping a sentence, name the one thing that appears when it is spoken (a line on a chart, a label, a word struck out). If you cannot, cut or rewrite it. Two or three type-only moments are right (hook, close); more and the reel becomes a slideshow of text.
@@ -127,4 +145,4 @@ Then the retell test: read the script once, top to bottom, close it, and write t
 
 ## Checkpoint (always)
 
-Show the user, in this order: the takeaway ("The viewer leaves with: …"), the script as numbered sentences, the word count and estimated length, any place the data disagrees with their brief or between series, and every row of `facts.md` marked "user must confirm". Ask for approval with a question card. Do not start voice or scenes until they say yes. Edits to the script after the voice is made mean running the voice again.
+Show the user, in this order: the takeaway ("The viewer leaves with: …"), the script as numbered sentences, the word count and estimated length, any place the data disagrees with their brief or between series, and every row of `facts.md` marked "user must confirm". Ask which of the 3 hooks with a question card and put it in `script.txt`. Then open the review page: `python "PLUGIN/engine/review.py" script reels/<slug>` (run it in the background or with a 10-minute timeout; it waits for the user). Exit 0 is approval; exit 2 prints their notes: fix and open it again. `voice.py` refuses to run without this approval. Edits to the script after the voice is made mean running the voice again.

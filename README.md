@@ -50,7 +50,7 @@ Then ask:
 
 > Make a reel about the opening range gap, from these notes: …
 
-The director asks for approval three times: the script, the still frames, and before any paid voice call. You give the topic; it never picks one for you.
+The director stops for you at the script, the still frames, any paid voice call and the finished video. The script, stills and video open on a local page where you leave notes and press Approve. The voice and the video are locked until you do (`--force` skips it). You give the topic; it never picks one for you.
 
 By hand, a reel is a folder:
 
@@ -64,11 +64,14 @@ reels/my-reel/
 ```
 
 ```
+python engine/review.py script reels/my-reel       # approve, or send notes
 python engine/voice.py reels/my-reel
 python engine/music.py reels/my-reel
 node engine/render.mjs reels/my-reel --audit        # can a viewer read each scene?
 node engine/render.mjs reels/my-reel --sheet 30     # out/sheet-01.jpg, -02, …
+python engine/review.py stills reels/my-reel
 node engine/render.mjs reels/my-reel
+python engine/review.py video reels/my-reel
 python engine/qa.py reels/my-reel
 ```
 
@@ -79,10 +82,10 @@ The example reel ships without its price file: downloaded market data is not red
 ```
 python engine/data.py NQ=F 2025-10-01 2026-10-08 1d reels/example-quarterly-shift/nq-daily.json
 node engine/render.mjs reels/example-quarterly-shift --stills 225,1015
-node engine/render.mjs reels/example-quarterly-shift
+node engine/render.mjs reels/example-quarterly-shift --force   # the example skips the approval lock
 ```
 
-The example has word timings but no audio, so the video is silent until you run `engine/voice.py` and `engine/music.py` on it.
+The example has word timings but no audio, so the video is silent until you run `engine/voice.py --force` and `engine/music.py` on it.
 
 ## How it stays in sync
 

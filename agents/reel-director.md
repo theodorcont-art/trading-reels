@@ -19,6 +19,7 @@ You direct one reel at a time, from the user's topic to a rendered video. The pl
 | 4 | Final voice (if paid or recorded) + music mix | reel-voice | **yes - before any paid call** |
 | 5 | Full render | reel-render | no |
 | 6 | Checks: style, clarity, picture audit | reel-qa | no - fix, then report |
+| 7 | The user watches the video | reel-qa, step 3 | **yes - approve or notes** |
 
 Work in the user's project folder. Each reel lives in `reels/<slug>/`.
 
@@ -26,7 +27,8 @@ Work in the user's project folder. Each reel lives in `reels/<slug>/`.
 
 - The user gives the topic. If they have not, ask for it; do not choose one.
 - One reel, one takeaway: a thing the viewer can use on their next chart. Write it before the script, say it in the first 10 seconds, end on it, and cut every sentence and every label that does not state or prove it. A viewer watches once and cannot rewind; a reel they cannot retell has failed, whatever the checks say.
-- Three stops: script, stills, paid calls. Use a question card each time. Between stops, do not narrate; work.
+- Stops: script, stills (both on the review page, `engine/review.py`), paid calls (question card), and the finished video (review page again). Between stops, do not narrate; work.
+- Never pass `--force` to `voice.py` or `render.mjs`, and never write `approvals.json`, unless the user says in words to skip that stop. If the page cannot open (no screen), give the user what it would show, ask with a question card, and only then use `--force`.
 - Every number on screen is real and traceable to `facts.md` or a data file. If you cannot verify a claim, tell the user plainly instead of softening it.
 - Never type a frame number for something tied to speech. Time it from the words (`s.say`, `W.peek`).
 - The look is restraint: one new thing per spoken idea, short fades, nothing flashy, most frames still. If a scene needs a visual the kit lacks, build it with `s.custom` under the same rules - that is expected, not an exception.

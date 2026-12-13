@@ -7,6 +7,7 @@
 //   node engine/render.mjs reels/<slug> --scenes              list the scenes with their frames (to pick stills)
 //   node engine/render.mjs reels/<slug> --audit               what the viewer must read: text count, smallest text, charts at once
 //   node engine/render.mjs reels/<slug> --range 0-1200        part of the timeline
+//   A video (full or --range) needs the stills approved: python engine/review.py stills reels/<slug>. --force skips that.
 //   options: --format 1:1|9:16  --words <file>  --brand <file>  --audio <file>  --out <file>  --workers 4
 //
 // A reel folder holds reel.js (the scenes), words.json (voice timings) and optionally audio/mix.wav.
@@ -15,6 +16,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'); // the plugin: engine, fonts, brand example
@@ -32,6 +34,21 @@ const wordsFile = pick(flag('words') && path.resolve(flag('words')), path.join(r
 const brandFile = pick(flag('brand') && path.resolve(flag('brand')), path.join(reelDir, 'brand.json'), path.join(WORK, 'brand', 'brand.json'), path.join(ROOT, 'brand', 'brand.json'), path.join(ROOT, 'brand', 'brand.example.json'));
 const audioFile = pick(flag('audio') && path.resolve(flag('audio')), path.join(reelDir, 'audio', 'mix.wav'), path.join(reelDir, 'audio', 'voice.wav'));
 const outDir = path.join(reelDir, 'out');
+
+// approval lock: a video is made only from the script and scenes the user saw (same hash as engine/review.py)
+if (!['stills', 'sheet', 'scenes', 'audit', 'force'].some(has)) {
+  let ok = false;
+  try {
+    const h = createHash('sha256');
+    for (const n of ['script.txt', 'reel.js']) h.update(fs.readFileSync(path.join(reelDir, n)));
+    const a = JSON.parse(fs.readFileSync(path.join(reelDir, 'approvals.json'), 'utf8')).stills;
+    ok = a.approved === true && a.sha === h.digest('hex');
+  } catch { /* no file, or unreadable: not approved */ }
+  if (!ok) {
+    console.error('stills not approved (or script.txt / reel.js changed since). Show them to the user first:\n  python engine/review.py stills <reel folder>\n(--force skips this; only when the user says to)');
+    process.exit(1);
+  }
+}
 fs.mkdirSync(outDir, { recursive: true });
 // a failed build must not leave an older sheet behind to be mistaken for the new one
 if (has('sheet')) for (const n of fs.readdirSync(outDir)) if (/^sheet(-9x16)?(-\d+)?\.jpg$/.test(n) || /^sheet-frames/.test(n)) fs.rmSync(path.join(outDir, n), { recursive: true, force: true });

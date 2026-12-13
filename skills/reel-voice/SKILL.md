@@ -15,6 +15,8 @@ description: Make the voiceover, word timings and music mix for a reel - local A
 | User's recording | `python "PLUGIN/engine/voice.py" reels/<slug> --audio path/to/take.wav` | free |
 | ElevenLabs | `python "PLUGIN/engine/voice.py" reels/<slug> --provider elevenlabs --voice <voice id>` | paid |
 
+`voice.py` needs the script approved (`python "PLUGIN/engine/review.py" script reels/<slug>`). Never add `--force` unless the user says to.
+
 It reads `script.txt`, writes `audio/voice.wav` and `words.json`, and prints the pace.
 
 - Target pace: 160-220 spoken words/min (the reference reels run 191-216; a script with the pauses the reel-script skill asks for lands lower, which is fine). Numbers count as they are spoken ("31,616" is six words), so a script full of prices is not pushed too fast. Outside the target, change `--speed` (0.05 steps) and run again. For a recording, tell the user their pace and let them decide.

@@ -36,6 +36,31 @@ def stem(w):
 def content(text):
     return [stem(w) for w in re.findall(r"[a-z0-9']+", text.lower()) if w not in STOP and len(w) > 1]
 
+VAGUE_OPENERS = ("this is", "here is", "here's", "you won't believe", "you will not believe", "the craziest", "what if i told", "something ", "let me", "in this video", "have you ever")
+CONTRAST = r"\b(but|instead|not|never|stop|opposite|wrong|until|without|versus|vs|before|proves little|don't|isn't|won't)\b"
+
+def hook_lines(reel, spans=None):
+    """The first seconds. Text checks need only script.txt; with timings, also when the topic is heard."""
+    out = []
+    def say(level, msg): out.append((level, msg))
+    head, sents = read_script(os.path.join(reel, "script.txt"))
+    if not sents: return [("FAIL", "script.txt has no sentences")]
+    first = sents[0]
+    n = len(first.split())
+    say("PASS" if n <= 12 else "WARN", f"hook: first sentence is {n} words" + ("" if n <= 12 else " (limit 12): one idea, said once"))
+    low = first.lower()
+    vague = next((v for v in VAGUE_OPENERS if low.startswith(v)), None)
+    if not vague and re.sub(r"[^a-z']", "", low.split()[0]) in PRONOUNS: vague = low.split()[0]
+    say("PASS" if not vague else "WARN", "hook: opens on the thing itself" if not vague else f'hook: opens with "{vague.strip()}", which names nothing. Say what the reel is about in the first words')
+    key = set(content(head.get("takeaway", "") + " " + head.get("term", "")))
+    if key:
+        hit = key & set(content(first))
+        say("PASS" if hit else "WARN", "hook: the first sentence names the topic" if hit else "hook: the first sentence shares no word with the takeaway: the viewer cannot tell what this is about")
+    say("PASS" if re.search(CONTRAST, " ".join(sents[:3]).lower()) else "WARN", "hook: the first 3 sentences set one thing against another" if re.search(CONTRAST, " ".join(sents[:3]).lower()) else "hook: no contrast in the first 3 sentences. Set what the viewer does now against what to do instead")
+    claim = re.search(r"\b\d+(\.\d+)?\s*(x|times)\s+(faster|more|better|bigger)\b", " ".join(sents).lower())
+    if claim: say("WARN", f'"{claim.group(0)}" is a performance claim. Cut it unless the user gives a source')
+    return out
+
 def check(reel):
     out = []
     def say(level, msg): out.append((level, msg))
@@ -51,6 +76,13 @@ def check(reel):
         spans.append({"text": s, "t0": words[k]["t0"], "t1": words[k + n - 1]["t1"]}); k += n
     if len(spans) != len(sents):
         say("FAIL", "words.json does not match script.txt - run voice.py again"); return out
+
+    # 0. the hook
+    out.extend(hook_lines(reel))
+    key0 = set(content(head.get("takeaway", "") + " " + head.get("term", "")))
+    t_topic = next((w["t1"] for w in words if key0 & set(content(w["w"]))), None)
+    if key0 and t_topic is not None:
+        say("PASS" if t_topic <= 3.0 else "WARN", f"hook: the first topic word is heard at {t_topic:.1f} s" + ("" if t_topic <= 3.0 else " (limit 3 s): cut what comes before it"))
 
     # 1. the point, early and again at the end
     tk = head.get("takeaway")

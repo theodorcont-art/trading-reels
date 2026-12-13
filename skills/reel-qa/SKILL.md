@@ -27,6 +27,7 @@ The second block of lines is the clarity check (`engine/clarity.py`):
 
 | Line | FAIL / WARN means | Fix |
 |---|---|---|
+| `hook:` lines | long or vague first sentence, topic heard after 3 s, no contrast, a performance claim | rewrite the first three sentences; script, then re-voice |
 | takeaway spoken by 10 s | the point comes after the proof | move the takeaway sentence to the top; script, then re-voice |
 | closing lines repeat the takeaway | the reel ends on something new | make the last sentence the takeaway as an instruction |
 | the term | named before it is described, said too rarely, or missing at the end | plain words first; reuse the term in the proof and the close |
@@ -61,6 +62,10 @@ Render `--sheet 30` and read every page (`out/sheet-01.jpg`, `-02`, …; each ti
 5. **Numbers** - every number on screen equals `facts.md` and the data file. Read them digit by digit. The chart on screen is the same series (`facts.md` source column) the numbers came from.
 6. **End** - closing line, then the end card with the right handle, about 3 s, silent.
 
-## 3. Report
+## 3. The user watches it
+
+`python "PLUGIN/engine/review.py" video reels/<slug>` opens the video with a button per sentence (add `--format 9:16` for the vertical file). Exit 2 prints the user's notes with their times: fix those, render, open it again.
+
+## 4. Report
 
 Tell the user: the takeaway line, PASS/WARN/FAIL counts, what you fixed, what is unverified. You cannot hear: say the audio levels are measured but the voice quality and music mood need their ears. Ask them to listen once before posting.

@@ -2,6 +2,7 @@
 
   python engine/voice.py reels/<slug>                     synthesise script.txt with the brand's voice provider
   python engine/voice.py reels/<slug> --audio my-take.wav use a recording instead (any format ffmpeg reads)
+  Needs the script approved (engine/review.py); --force skips that.
   options: --voice am_michael  --speed 1.2  --provider kokoro|elevenlabs  --pause 0.2
 
 Reads   reels/<slug>/script.txt   one sentence per line. A line may end with "| 0.5" to set the pause after it (seconds).
@@ -131,6 +132,9 @@ def main():
     v = brand.get("voice", {})
     provider = arg("provider", v.get("provider", "kokoro")); voice = arg("voice", v.get("voice", "am_michael"))
     speed = float(arg("speed", v.get("speed", 1.2))); pause_default = float(arg("pause", 0.2))
+    import review
+    if "--force" not in sys.argv and not review.approved(reel, "script"):
+        sys.exit('script not approved. Show it to the user first:\n  python engine/review.py script <reel folder>\n(--force skips this; only when the user says to)')
     lines = read_script(os.path.join(reel, "script.txt"))
     words_all, t = [], 0.0
     user_audio = arg("audio")

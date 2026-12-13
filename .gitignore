@@ -37,6 +37,8 @@ reels/example-quarterly-shift/nq-daily.json
 tests/kit-check/nq-daily.json
 
 # per-reel build output, anywhere
+**/reels/*/approvals.json
+tests/*/approvals.json
 tests/*/out/
 **/reels/*/out/
 **/reels/*/frames/

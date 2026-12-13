@@ -15,7 +15,7 @@ Start the `reel-director` agent (subagent type `trading-reels:reel-director`, or
 - any link, file or notes they gave
 - whether this is a new reel or a change to one in `reels/<slug>/`
 
-The director stops three times for the user: script, stills, paid calls. Relay each stop to the user as a question card and pass the answer back. Do not approve on the user's behalf.
+The director stops for the user: script, stills, paid calls, finished video. Script, stills and video are approved on a local review page that opens by itself; paid calls with a question card. Relay what the director asks and pass the answer back. Do not approve on the user's behalf, and do not click the page's buttons.
 
 ## If no agent can be started
 
